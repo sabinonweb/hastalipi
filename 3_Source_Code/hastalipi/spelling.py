@@ -1,4 +1,4 @@
-"""The "post-processing" step of an OCR system: letters -> written Devanagari -> dictionary word."""
+"""The post-processing step: letters -> written Devanagari -> dictionary word."""
 import json
 from pathlib import Path
 

@@ -67,7 +67,7 @@ function drawFrame(source, w, h, hand, guess, mirrored) {
   const place = p => [(mirrored ? 1 - p.x : p.x) * w, p.y * h];
   const unit = Math.max(w, h) / 160, at = hand.points.map(place);
   drawBones(ctx, hand.points, place, unit);
-  // the bounding box and label that an OCR program draws around a character
+  // the box and label around the detected hand
   const xs = at.map(p => p[0]), ys = at.map(p => p[1]), pad = unit * 6;
   const x = Math.min(...xs) - pad, y = Math.min(...ys) - pad, bw = Math.max(...xs) + pad - x, bh = Math.max(...ys) + pad - y;
   ctx.strokeStyle = '#5FE3D6'; ctx.lineWidth = unit * 1.2; ctx.setLineDash([unit * 5, unit * 3]);

@@ -1,9 +1,13 @@
 # HastaLipi (हस्तलिपि)
 
-OCR for hand signs: a website that reads the 49 letters of the Nepali Sign Language alphabet and writes them in
+A computer vision project: a website that reads the 49 letters of the Nepali Sign Language alphabet and writes them in
 Devanagari. By Sabin Ranabhat (51) and Mandira Sharma (56), Kathmandu University.
 
 ## Open the website
+
+Online: https://sabinonweb.github.io/hastalipi/
+
+On your own computer:
 
 You need Python 3 and a recent Chrome, Edge, Firefox or Safari. Nothing has to be installed.
 

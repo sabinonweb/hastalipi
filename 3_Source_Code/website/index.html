@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>हस्तलिपि HastaLipi: OCR for Nepali hand signs</title>
+<title>हस्तलिपि HastaLipi: computer vision for Nepali hand signs</title>
 <link rel="icon" href="assets/dhaka-red.svg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -37,7 +37,7 @@
 
   <div class="hero-text">
     <h1 lang="ne">हस्तलिपि</h1>
-    <p class="sub">OCR that reads <b>hands</b>, not paper.</p>
+    <p class="sub">Computer vision that reads <b>hands</b>.</p>
     <p class="lead">HastaLipi turns the Nepali Sign Language alphabet into Devanagari text. Hold up a letter, and it reads it.</p>
     <p class="actions"><button class="btn red" data-go="camera">Open the camera</button><button class="btn white" data-go="sample">Try a sample word</button></p>
   </div>
@@ -119,7 +119,7 @@
 
 <section id="steps" aria-labelledby="steps-title">
   <h2 id="steps-title">How it reads</h2>
-  <p class="intro">The same five steps as OCR on paper. The pictures below follow the last hand that was read.</p>
+  <p class="intro">Five computer vision steps take a picture to a word. The pictures below follow the last hand that was read.</p>
   <ol class="pipeline">
     <li><canvas id="s1" width="260" height="200"></canvas><h3>Capture</h3><p>A camera frame or a photo.</p></li>
     <li><canvas id="s2" width="260" height="200"></canvas><h3>Find</h3><p>MediaPipe finds the hand and marks 21 joints.</p></li>

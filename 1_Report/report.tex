@@ -13,7 +13,7 @@
 \setlength{\parindent}{0pt}
 \linespread{1.12}
 \input{numbers.tex}
-\hypersetup{pdftitle={HastaLipi: Optical Character Recognition for the Nepali Sign Language Alphabet},
+\hypersetup{pdftitle={HastaLipi: Reading the Nepali Sign Language Alphabet with Computer Vision},
   pdfauthor={Sabin Ranabhat, Mandira Sharma}}
 
 \begin{document}
@@ -34,7 +34,7 @@
 \vspace{14pt}
 {\LARGE\bfseries HastaLipi (\dev{हस्तलिपि})\par}
 \vspace{10pt}
-{\Large Optical Character Recognition for the\\[3pt] Nepali Sign Language Alphabet\par}
+{\Large Reading the Nepali Sign Language Alphabet\\[3pt] with Computer Vision\par}
 \vspace{1.6cm}
 {\bfseries Submitted by\par}
 \vspace{6pt}
@@ -53,11 +53,11 @@ December 2026
 \pagenumbering{roman}
 \section*{Abstract}
 \addcontentsline{toc}{section}{Abstract}
-Optical character recognition (OCR) turns pictures of written characters into text. This project applies the same steps to characters that are made with the hand: the 49 letters of the Nepali Sign Language (NSL) manual alphabet. Our system, HastaLipi, finds a hand in a camera frame or photo, marks 21 joints on it, removes the effect of position and size, and classifies the hand shape with a small neural network that we wrote in NumPy. The letters are then joined into Devanagari text, and a word list corrects misread letters.
+This computer vision project reads the 49 letters of the Nepali Sign Language (NSL) manual alphabet from images and writes them as Devanagari text. Our system, HastaLipi, finds a hand in a camera frame or photo, marks 21 joints on it, removes the effect of position and size, and classifies the hand shape with a small neural network that we wrote in NumPy. The letters are then joined into Devanagari text, and a word list corrects misread letters.
 
 We trained on \nSamples{} hand poses from 14 signers in the open NSL23 dataset. Each signer was tested by a network that had never seen that person. The first guess was right for \nTopOne\% of letters, and the correct letter was among the first three guesses for \nTopThree\%. Starting from raw video instead of prepared poses, the first guess was right for \nVideoOne\% of \nVideoClips{} clips. In \nWordTests{} words assembled from single letters, \nRawExact\% were read without any mistake, and a list of \nLexicon{} words recovered all of them. The whole system runs in a web browser without sending pictures to a server. It reads letters that are held still; it does not read fluent fingerspelling.
 
-\textbf{Keywords:} optical character recognition, Nepali Sign Language, fingerspelling, Devanagari, hand landmarks, neural network
+\textbf{Keywords:} computer vision, hand pose, Nepali Sign Language, fingerspelling, Devanagari, hand landmarks, neural network
 
 \newpage
 {\setlength{\parskip}{0pt}\linespread{1}\selectfont\tableofcontents}
@@ -68,7 +68,7 @@ We trained on \nSamples{} hand poses from 14 signers in the open NSL23 dataset. 
 \subsection{Background}
 Signers use fingerspelling to write a word in the air, one letter at a time, usually for names and places that have no sign of their own. The NSL manual alphabet has one hand shape for each of 36 consonants and 13 vowels of Devanagari. A reader who does not know the alphabet cannot follow it.
 
-A fingerspelled word is a row of characters, like a printed word. The characters have different sizes and positions, similar shapes are confused, and knowing the language helps to repair mistakes. These are the problems OCR deals with, so we treat a held hand shape as a character image and build an OCR pipeline for it.
+Reading a hand shape from an image is a computer vision problem. The hand must be found in the picture, its position and size vary, and similar shapes are easily confused. A spelled word is also a row of characters, like a printed word, so knowing the language helps to repair mistakes, as it does in optical character recognition (OCR).
 
 \subsection{Problem statement}
 Given a camera image or a photo of one hand holding a letter of the NSL alphabet, output the Devanagari letter. Given several such letters in order, output the word.
@@ -77,7 +77,7 @@ Given a camera image or a photo of one hand holding a letter of the NSL alphabet
 \begin{enumerate}[nosep]
   \item Build a complete pipeline from image to Devanagari text for all 49 letters.
   \item Measure it on people who are not in the training data.
-  \item Test whether a word list can correct misread letters, as it does in OCR.
+  \item Test whether a word list can correct misread letters.
   \item Provide a website on which anyone can try it.
 \end{enumerate}
 
@@ -85,11 +85,11 @@ Given a camera image or a photo of one hand holding a letter of the NSL alphabet
 The system reads one hand holding one letter still. It does not read fluent fingerspelling, word signs or sentences in NSL.
 
 \section{Related work}
-\textbf{OCR.} Tesseract \cite{smith2007} is a well-known open OCR engine. It finds lines and words, recognises characters, and uses linguistic knowledge to choose between possible readings. Our pipeline has the same order: find, recognise, correct.
+\textbf{Hand landmarks.} MediaPipe Hands \cite{zhang2020} finds a hand in an ordinary colour image and returns 21 landmarks in real time. With landmarks the classifier does not have to learn about skin colour, background or light, which matters when there are few training examples.
 
 \textbf{NSL datasets and recognition.} Sunuwar et al.\ \cite{sunuwar2024} published NSL23, the dataset we use. Poudel et al.\ \cite{poudel2025} built a different dataset with 36 classes and 1,500 images per class, and reported 90.45\% accuracy with MobileNetV2 and 88.78\% with ResNet50. Vignesh et al.\ \cite{vignesh2025} reported 98.6\% on NSL23 with YOLOv8. These figures cannot be compared directly with ours, because the data, classes and test splits differ. The abstracts of the last two papers do not say whether the test signers were absent from training. That is the condition we test.
 
-\textbf{Hand landmarks.} MediaPipe Hands \cite{zhang2020} finds a hand in an ordinary colour image and returns 21 landmarks in real time. With landmarks the classifier does not have to learn about skin colour, background or light, which matters when there are few training examples.
+\textbf{Reading text.} Tesseract \cite{smith2007} is a well-known open engine for optical character recognition. It finds lines and words, recognises characters, and uses linguistic knowledge to choose between possible readings. We borrow this order: find, recognise, correct.
 
 \section{Dataset}
 \subsection{Source}
@@ -131,7 +131,7 @@ Figure~\ref{fig:pipeline} shows the five steps as they appear on the website.
 \end{figure}
 
 \subsection{Finding the hand}
-MediaPipe returns 21 points $p_0,\dots,p_{20}$ for the hand, where $p_0$ is the wrist and $p_9$ is the knuckle of the middle finger. This step replaces the character segmentation of ordinary OCR.
+MediaPipe returns 21 points $p_0,\dots,p_{20}$ for the hand, where $p_0$ is the wrist and $p_9$ is the knuckle of the middle finger. Locating these points is a standard computer vision task, called hand pose estimation.
 
 \subsection{Normalisation}
 A hand must give the same numbers wherever it is in the picture and however far it is from the camera. Each point is moved and scaled:
@@ -169,7 +169,13 @@ The reading is then compared with each word in a list of \nLexicon{} words (Nepa
 where $g = 4$ is the cost of an extra or a missing letter. The word with the smallest $D_{n,m}$ is suggested.
 
 \section{Implementation}
-The training and evaluation code is written in Python. The trained weights are exported as JSON, and the same network is evaluated in JavaScript in the browser; an automatic test checks that both give the same probabilities. The website is made of static files. Once it is loaded it needs no internet connection, and no picture leaves the computer. Figure~\ref{fig:app} shows it. There are three ways to give it a hand:
+\textbf{What we used and what we made.} Finding the hand and its joints is done by existing models: MediaPipe in the website, and a pose estimator of the RTMPose family for the training poses. The label cleaning, normalisation, classifier, evaluation, word correction and website are part of this project.
+
+The training and evaluation code is written in Python. The trained weights are exported as JSON, and the same network is evaluated in JavaScript in the browser; an automatic test checks that both give the same probabilities. The website is made of static files. Once it is loaded it needs no internet connection, and no picture leaves the computer. Figure~\ref{fig:app} shows it.
+
+\textbf{Website link:} \url{https://sabinonweb.github.io/hastalipi/}
+
+There are three ways to give it a hand:
 
 \begin{itemize}[nosep]
   \item \textbf{Camera.} A letter is added when it has been the best guess, with a probability of at least 0.45, for 0.8 seconds.
@@ -179,7 +185,7 @@ The training and evaluation code is written in Python. The trained weights are e
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=.86\linewidth]{reader.png}
+  \includegraphics[width=.74\linewidth]{reader.png}
   \caption{The website after reading a sample word. Each letter becomes a prayer flag; the text as read and the corrected word are shown below.}
   \label{fig:app}
 \end{figure}
@@ -285,7 +291,7 @@ Without the list, \nRawCer\% of the letters are wrong, so few whole words are ri
 \end{itemize}
 
 \section{Conclusion and future work}
-The steps of OCR carry over to hand shapes. With 21 landmarks, a simple normalisation and a small network, HastaLipi reads \nTopOne\% of NSL letters correctly from people it has never seen, and \nVideoOne\% when it starts from raw video. A word list makes these readings useful, as long as the word is in the list. Simple classifiers perform as well as the neural network, so more data will probably help more than a larger model.
+HastaLipi shows that a simple computer vision pipeline can read held letters of the NSL alphabet. With 21 landmarks, a simple normalisation and a small network, it reads \nTopOne\% of NSL letters correctly from people it has never seen, and \nVideoOne\% when it starts from raw video. A word list makes these readings useful, as long as the word is in the list. Simple classifiers perform as well as the neural network, so more data will probably help more than a larger model.
 
 Future work:
 \begin{enumerate}[nosep]
@@ -308,7 +314,7 @@ Future work:
 \newpage
 \appendix
 \section{Running the project}
-The website needs only Python 3 and a browser:
+The website is online at \url{https://sabinonweb.github.io/hastalipi/}. To run it on your own computer you need only Python 3 and a browser:
 \begin{verbatim}
 cd 3_Source_Code
 python serve.py

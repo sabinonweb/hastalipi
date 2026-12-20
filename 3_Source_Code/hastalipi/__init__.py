@@ -1,1 +1,1 @@
-"""HastaLipi: optical character recognition for the Nepali Sign Language manual alphabet."""
+"""HastaLipi: computer vision for the Nepali Sign Language manual alphabet."""

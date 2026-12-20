@@ -1,4 +1,4 @@
-# HastaLipi (हस्तलिपि): OCR for the Nepali Sign Language alphabet
+# HastaLipi (हस्तलिपि): reading the Nepali Sign Language Alphabet with Computer Vision
 
 Sabin Ranabhat (51) and Mandira Sharma (56), Department of Computer Science and Engineering, Kathmandu University
 
