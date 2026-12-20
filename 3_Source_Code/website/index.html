@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>हस्तलिपि HastaLipi: OCR for Nepali hand signs</title>
+<link rel="icon" href="assets/dhaka-red.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="brand" href="#top-of-page" lang="ne">हस्तलिपि</a>
+  <a href="#reader">Read a hand</a><a href="#steps">How it reads</a><a href="#letters">Letters</a><a href="#scores">Scores</a>
+</nav>
+<header id="top-of-page" class="hero">
+  <svg class="scene" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <pattern id="topi" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)"><image href="assets/dhaka-red.svg" width="44" height="44"/></pattern>
+      <pattern id="band" width="26" height="26" patternUnits="userSpaceOnUse"><image href="assets/dhaka-dark.svg" width="26" height="26"/></pattern>
+    </defs>
+    <g class="sun"><g id="rays"></g><circle cx="1010" cy="250" r="118" fill="#E3122D" stroke="#16121F" stroke-width="7"/></g>
+    <path fill="#7B2CBF" stroke="#16121F" stroke-width="6" d="M-20 470 120 330 210 400 330 260 450 390 560 300 700 420 820 290 930 380 1090 240 1230 370 1330 290 1470 400V640H-20Z"/>
+    <!-- Machhapuchhre, the fish-tail peak -->
+    <path fill="#1B2A8A" stroke="#16121F" stroke-width="6" d="M560 640 800 250 850 180 878 214 905 168 960 262 1240 640Z"/>
+    <path fill="#fff" stroke="#16121F" stroke-width="6" stroke-linejoin="round" d="M768 302 800 250 850 180 878 214 905 168 960 262 992 305 955 345 925 312 893 372 860 318 826 362 800 312Z"/>
+    <path fill="#00A99D" stroke="#16121F" stroke-width="6" d="M-20 560C140 450 300 470 470 540S800 600 980 530 1300 450 1470 530V640H-20Z"/>
+    <path fill="#FFB800" stroke="#16121F" stroke-width="6" d="M-20 600C200 540 420 570 640 598S1120 590 1470 572V640H-20Z"/>
+    <!-- pagoda -->
+    <g stroke="#16121F" stroke-width="5" stroke-linejoin="round">
+      <path fill="#8A3B12" d="M1262 520h96v66h-96z"/><path fill="#16121F" d="M1298 544h24v42h-24z"/>
+      <path fill="#E3122D" d="M1226 524 1270 484h80l44 40Z"/><path fill="#8A3B12" d="M1278 452h64v32h-64z"/>
+      <path fill="#E3122D" d="M1248 456 1284 420h52l36 36Z"/><path fill="#8A3B12" d="M1292 396h36v24h-36z"/>
+      <path fill="#E3122D" d="M1270 400 1310 352l40 48Z"/><path fill="#FFB800" d="M1305 326h10v28h-10z"/>
+    </g>
+  </svg>
+
+  <div class="hero-text">
+    <h1 lang="ne">हस्तलिपि</h1>
+    <p class="sub">OCR that reads <b>hands</b>, not paper.</p>
+    <p class="lead">HastaLipi turns the Nepali Sign Language alphabet into Devanagari text. Hold up a letter, and it reads it.</p>
+    <p class="actions"><button class="btn red" data-go="camera">Open the camera</button><button class="btn white" data-go="sample">Try a sample word</button></p>
+  </div>
+
+  <svg class="mascot" viewBox="0 0 400 470" role="img" aria-label="A cartoon hand wearing a Dhaka topi and sunglasses">
+    <g stroke="#16121F" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#B86B3C" d="M140 380h130l8 80H130Z"/>
+      <path fill="#C97A48" d="M96 262C60 236 34 206 22 176c-8-22 18-38 36-20l56 58Z"/>
+      <path fill="#C97A48" d="M104 130c0-30 44-30 46 0l2 60h4v-82c0-32 48-32 48 0v82h4v-74c0-32 47-32 47 0v80h4v-50c0-30 45-30 45 0v124c0 92-40 132-104 132-70 0-98-50-98-130Z"/>
+    </g>
+    <path d="M152 190v28M206 190v28M256 196v24" stroke="#16121F" stroke-width="7" stroke-linecap="round"/>
+    <g id="shades" stroke="#16121F" stroke-width="7" stroke-linejoin="round">
+      <path fill="#16121F" d="M116 242h78l-8 42c-4 18-54 18-60 0ZM212 242h78l-10 42c-6 18-56 18-60 0Z"/><path d="M190 248h26" fill="none"/>
+      <path d="m134 254 20 26M230 254l20 26" stroke="#00E5D0" stroke-width="8"/>
+    </g>
+    <path fill="#16121F" d="M204 320c-14-16-40-14-52 4-6 8-18 10-26 4 6 24 44 32 78 8 34 24 72 16 78-8-8 6-20 4-26-4-12-18-38-20-52-4Z"/>
+    <path d="M178 352c16 14 38 14 54 0" fill="none" stroke="#16121F" stroke-width="7" stroke-linecap="round"/>
+    <g stroke="#16121F" stroke-width="8" stroke-linejoin="round">
+      <path fill="url(#topi)" d="M74 128C82 60 120 22 176 12c22-4 34 6 52 8 52 6 92 40 104 92Z"/>
+      <path fill="url(#band)" d="M66 130c84-38 182-46 272-22l4 38c-92-22-188-14-270 20Z"/>
+      <path d="M176 14c20 20 30 42 34 70" fill="none" stroke-width="6"/>
+    </g>
+  </svg>
+</header>
+
+<div class="band" aria-hidden="true"></div>
+
+<main>
+<section id="reader" aria-labelledby="reader-title">
+  <div class="title-row">
+    <h2 id="reader-title">Read a hand</h2>
+    <div class="tabs" role="tablist" aria-label="Where the hand comes from">
+      <button role="tab" id="tab-camera" aria-controls="stage" data-mode="camera">Camera</button>
+      <button role="tab" id="tab-photo" aria-controls="stage" data-mode="photo">Photo</button>
+      <button role="tab" id="tab-sample" aria-controls="stage" data-mode="sample">Sample word</button>
+    </div>
+  </div>
+
+  <div class="desk">
+    <div class="truck">
+      <div class="stage" id="stage" role="tabpanel" aria-labelledby="tab-camera">
+        <video id="video" playsinline muted></video>
+        <canvas id="view" width="960" height="720"></canvas>
+        <div class="scan" id="scan" hidden></div>
+        <div class="empty" id="empty"></div>
+      </div>
+      <div class="controls" data-for="camera">
+        <button class="btn red" id="camera-button">Start camera</button>
+        <label>Hand <select id="flip"><option value="auto">detect</option><option value="right">right</option><option value="left">left</option></select></label>
+        <span class="hint">Palm to the camera. Hold each letter for about a second. For a double letter, lower your hand in between.</span>
+      </div>
+      <div class="controls" data-for="photo" hidden>
+        <label class="btn red file">Choose photos<input type="file" id="files" accept="image/*" multiple></label>
+        <span class="hint">One hand per photo. Several photos are read in file-name order, as one word.</span>
+      </div>
+      <div class="controls" data-for="sample" hidden>
+        <label>Word <select id="word"></select></label>
+        <button class="btn red" id="sample-button">Read this word</button>
+        <span class="hint">Real photos of a signer the network never saw in training. Expect mistakes.</span>
+      </div>
+    </div>
+
+    <aside class="reading" aria-label="What the hand says">
+      <div class="big"><span id="letter" lang="ne">?</span><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="ring" cx="60" cy="60" r="54" pathLength="100"/></svg></div>
+      <ol id="top" aria-label="Three most likely letters"></ol>
+      <p id="status" role="status"></p>
+    </aside>
+  </div>
+
+  <div class="line" aria-label="Letters read so far">
+    <div class="flags" id="flags" lang="ne"></div>
+  </div>
+  <div class="result">
+    <div><h3>As read</h3><output id="raw" lang="ne"></output></div>
+    <div><h3>Closest dictionary word</h3><output id="fixed" lang="ne"></output><p id="alternatives" class="hint"></p></div>
+    <div class="buttons"><button class="btn white" id="undo">Delete last</button><button class="btn white" id="clear">Clear</button><button class="btn teal" id="copy">Copy text</button></div>
+  </div>
+</section>
+
+<section id="steps" aria-labelledby="steps-title">
+  <h2 id="steps-title">How it reads</h2>
+  <p class="intro">The same five steps as OCR on paper. The pictures below follow the last hand that was read.</p>
+  <ol class="pipeline">
+    <li><canvas id="s1" width="260" height="200"></canvas><h3>Capture</h3><p>A camera frame or a photo.</p></li>
+    <li><canvas id="s2" width="260" height="200"></canvas><h3>Find</h3><p>MediaPipe finds the hand and marks 21 joints.</p></li>
+    <li><canvas id="s3" width="260" height="200"></canvas><h3>Normalise</h3><p>The wrist moves to the centre and the palm gets a fixed size.</p></li>
+    <li><canvas id="s4" width="260" height="200"></canvas><h3>Classify</h3><p>A neural network scores all 49 letters.</p></li>
+    <li><div class="word-box" id="s5" lang="ne"></div><h3>Correct</h3><p>A word list repairs letters that were misread.</p></li>
+  </ol>
+</section>
+
+<section id="letters" aria-labelledby="letters-title">
+  <h2 id="letters-title">The 49 letters <span lang="ne">वर्णमाला</span></h2>
+  <p class="intro">Each drawing is the typical hand shape in the dataset. The percentage is how often the network read that letter correctly for signers it had never seen.</p>
+  <div class="chart" id="chart"></div>
+</section>
+
+<section id="scores" aria-labelledby="scores-title">
+  <h2 id="scores-title">How good is it?</h2>
+  <div class="stats" id="stats"></div>
+  <p class="limits"><b>It reads held letters, not fast signing.</b> With about 7 training examples per letter, close shapes such as <span lang="ne">घ</span> and <span lang="ne">ह</span> get mixed up. Accuracy on a live webcam has not been measured.</p>
+</section>
+</main>
+
+<div class="band" aria-hidden="true"></div>
+<footer>
+  <p>Sabin Ranabhat and Mandira Sharma, Department of Computer Science and Engineering, Kathmandu University.</p>
+  <p>Data: <a href="https://doi.org/10.5281/zenodo.10478554">NSL23</a> by Sunuwar, Borah and Kharga, CC BY 4.0; sample photos are cropped from it. Hand tracking: MediaPipe, Apache 2.0. Pictures stay on this computer.</p>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>

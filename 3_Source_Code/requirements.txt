@@ -1,0 +1,4 @@
+# Versions the reported results were produced with: Python 3.12, numpy 2.5.5, scikit-learn 1.10.0, matplotlib 3.11.2
+numpy>=1.26
+scikit-learn>=1.4
+matplotlib>=3.8

@@ -1,0 +1,1374 @@
+{
+ "all": {
+  "clips": 134,
+  "no_hand": 0,
+  "top1": 0.7014925373134329,
+  "top3": 0.8731343283582089
+ },
+ "per_signer": {
+  "S1": {
+   "clips": 49,
+   "no_hand": 0,
+   "top1": 0.6938775510204082,
+   "top3": 0.8775510204081632
+  },
+  "S2": {
+   "clips": 49,
+   "no_hand": 0,
+   "top1": 0.7551020408163265,
+   "top3": 0.9183673469387755
+  },
+  "S3": {
+   "clips": 36,
+   "no_hand": 0,
+   "top1": 0.6388888888888888,
+   "top3": 0.8055555555555556
+  }
+ },
+ "handedness_labels": {
+  "Right": 1025,
+  "Left": 24
+ },
+ "clips": [
+  {
+   "signer": "S1",
+   "letter": "A",
+   "frames_with_hand": 8,
+   "top3": [
+    "A",
+    "CHA",
+    "THAA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "AA",
+   "frames_with_hand": 8,
+   "top3": [
+    "AA",
+    "GA",
+    "AM"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "AH",
+   "frames_with_hand": 8,
+   "top3": [
+    "BHA",
+    "RA",
+    "AH"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "AI",
+   "frames_with_hand": 5,
+   "top3": [
+    "AI",
+    "THA",
+    "GA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "AM",
+   "frames_with_hand": 8,
+   "top3": [
+    "AA",
+    "RA",
+    "AM"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "AU",
+   "frames_with_hand": 8,
+   "top3": [
+    "O",
+    "AU",
+    "THAA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "BA",
+   "frames_with_hand": 8,
+   "top3": [
+    "BA",
+    "MA",
+    "BHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "BHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "BHA",
+    "RA",
+    "T_SHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "CHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "CHA",
+    "GYA",
+    "LA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "CHHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "CHHA",
+    "BA",
+    "RE"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "DA",
+   "frames_with_hand": 8,
+   "top3": [
+    "DA",
+    "JA",
+    "D_SHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "DAA",
+   "frames_with_hand": 8,
+   "top3": [
+    "TA",
+    "I",
+    "DAA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "DHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "DHA",
+    "NAA",
+    "HA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "DHAA",
+   "frames_with_hand": 8,
+   "top3": [
+    "HA",
+    "GHA",
+    "DHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "D_SHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "BA",
+    "RA",
+    "D_SHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "E",
+   "frames_with_hand": 5,
+   "top3": [
+    "E",
+    "THA",
+    "AI"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "GA",
+   "frames_with_hand": 8,
+   "top3": [
+    "GA",
+    "KHA",
+    "KSHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "GHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "GHA",
+    "HA",
+    "M_SHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "GYA",
+   "frames_with_hand": 8,
+   "top3": [
+    "GYA",
+    "CHA",
+    "LA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "HA",
+   "frames_with_hand": 8,
+   "top3": [
+    "HA",
+    "NAA",
+    "GHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "I",
+   "frames_with_hand": 8,
+   "top3": [
+    "I",
+    "RA",
+    "BHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "II",
+   "frames_with_hand": 8,
+   "top3": [
+    "II",
+    "THAA",
+    "DA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "JA",
+   "frames_with_hand": 8,
+   "top3": [
+    "JA",
+    "D_SHA",
+    "DA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "JHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "JHA",
+    "GA",
+    "BA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "KA",
+   "frames_with_hand": 8,
+   "top3": [
+    "YAN",
+    "KA",
+    "KSHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "KHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "KHA",
+    "GA",
+    "I"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "KSHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "YAN",
+    "KHA",
+    "JA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "LA",
+   "frames_with_hand": 4,
+   "top3": [
+    "LA",
+    "UU",
+    "CHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "MA",
+   "frames_with_hand": 8,
+   "top3": [
+    "MA",
+    "KA",
+    "BHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "M_SHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "M_SHA",
+    "KA",
+    "KSHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "NA",
+   "frames_with_hand": 8,
+   "top3": [
+    "NA",
+    "THA",
+    "TRA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "NAA",
+   "frames_with_hand": 8,
+   "top3": [
+    "NAA",
+    "NA",
+    "HA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "NGA",
+   "frames_with_hand": 8,
+   "top3": [
+    "NGA",
+    "NAA",
+    "DHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "O",
+   "frames_with_hand": 8,
+   "top3": [
+    "O",
+    "PA",
+    "AU"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "PA",
+   "frames_with_hand": 8,
+   "top3": [
+    "PA",
+    "D_SHA",
+    "RE"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "PHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "PHA",
+    "DHAA",
+    "KA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "RA",
+   "frames_with_hand": 8,
+   "top3": [
+    "BHA",
+    "RA",
+    "THA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "RE",
+   "frames_with_hand": 8,
+   "top3": [
+    "RE",
+    "CHHA",
+    "TA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "TA",
+   "frames_with_hand": 8,
+   "top3": [
+    "TA",
+    "RE",
+    "WA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "TAA",
+   "frames_with_hand": 8,
+   "top3": [
+    "TAA",
+    "AM",
+    "D_SHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "THA",
+   "frames_with_hand": 8,
+   "top3": [
+    "TA",
+    "WA",
+    "DAA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "THAA",
+   "frames_with_hand": 8,
+   "top3": [
+    "BHA",
+    "DAA",
+    "THA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "TRA",
+   "frames_with_hand": 8,
+   "top3": [
+    "TRA",
+    "I",
+    "KHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "T_SHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "BHA",
+    "T_SHA",
+    "JHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "U",
+   "frames_with_hand": 8,
+   "top3": [
+    "AI",
+    "GHA",
+    "U"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "UU",
+   "frames_with_hand": 8,
+   "top3": [
+    "UU",
+    "U",
+    "DHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "WA",
+   "frames_with_hand": 8,
+   "top3": [
+    "WA",
+    "D_SHA",
+    "T_SHA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "YA",
+   "frames_with_hand": 8,
+   "top3": [
+    "CHHA",
+    "WA",
+    "BA"
+   ]
+  },
+  {
+   "signer": "S1",
+   "letter": "YAN",
+   "frames_with_hand": 8,
+   "top3": [
+    "KHA",
+    "GA",
+    "KSHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "A",
+   "frames_with_hand": 8,
+   "top3": [
+    "KA",
+    "A",
+    "U"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "AA",
+   "frames_with_hand": 8,
+   "top3": [
+    "JHA",
+    "AM",
+    "RA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "AH",
+   "frames_with_hand": 8,
+   "top3": [
+    "RA",
+    "AH",
+    "BHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "AI",
+   "frames_with_hand": 7,
+   "top3": [
+    "AI",
+    "DAA",
+    "E"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "AM",
+   "frames_with_hand": 8,
+   "top3": [
+    "RA",
+    "AM",
+    "JHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "AU",
+   "frames_with_hand": 8,
+   "top3": [
+    "O",
+    "AU",
+    "WA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "BA",
+   "frames_with_hand": 8,
+   "top3": [
+    "BA",
+    "T_SHA",
+    "WA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "BHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "BHA",
+    "T_SHA",
+    "D_SHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "CHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "CHA",
+    "KA",
+    "M_SHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "CHHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "CHHA",
+    "WA",
+    "T_SHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "DA",
+   "frames_with_hand": 8,
+   "top3": [
+    "DA",
+    "JA",
+    "JHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "DAA",
+   "frames_with_hand": 7,
+   "top3": [
+    "DAA",
+    "I",
+    "TRA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "DHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "DHA",
+    "O",
+    "DHAA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "DHAA",
+   "frames_with_hand": 8,
+   "top3": [
+    "DHAA",
+    "HA",
+    "JHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "D_SHA",
+   "frames_with_hand": 7,
+   "top3": [
+    "D_SHA",
+    "WA",
+    "JA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "E",
+   "frames_with_hand": 6,
+   "top3": [
+    "E",
+    "AI",
+    "THA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "GA",
+   "frames_with_hand": 8,
+   "top3": [
+    "GA",
+    "KSHA",
+    "THA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "GHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "GHA",
+    "HA",
+    "U"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "GYA",
+   "frames_with_hand": 6,
+   "top3": [
+    "GYA",
+    "THAA",
+    "NAA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "HA",
+   "frames_with_hand": 8,
+   "top3": [
+    "HA",
+    "GHA",
+    "UU"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "I",
+   "frames_with_hand": 8,
+   "top3": [
+    "I",
+    "AH",
+    "BHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "II",
+   "frames_with_hand": 8,
+   "top3": [
+    "II",
+    "TAA",
+    "AA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "JA",
+   "frames_with_hand": 8,
+   "top3": [
+    "JA",
+    "GA",
+    "DA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "JHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "JHA",
+    "GA",
+    "T_SHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "KA",
+   "frames_with_hand": 8,
+   "top3": [
+    "KA",
+    "KSHA",
+    "GA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "KHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "KHA",
+    "GA",
+    "JHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "KSHA",
+   "frames_with_hand": 5,
+   "top3": [
+    "KSHA",
+    "YAN",
+    "JA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "LA",
+   "frames_with_hand": 8,
+   "top3": [
+    "LA",
+    "UU",
+    "U"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "MA",
+   "frames_with_hand": 8,
+   "top3": [
+    "MA",
+    "BA",
+    "BHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "M_SHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "KA",
+    "GA",
+    "M_SHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "NA",
+   "frames_with_hand": 8,
+   "top3": [
+    "AM",
+    "THA",
+    "THAA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "NAA",
+   "frames_with_hand": 8,
+   "top3": [
+    "NAA",
+    "NA",
+    "E"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "NGA",
+   "frames_with_hand": 8,
+   "top3": [
+    "NGA",
+    "NAA",
+    "DHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "O",
+   "frames_with_hand": 7,
+   "top3": [
+    "O",
+    "PA",
+    "D_SHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "PA",
+   "frames_with_hand": 8,
+   "top3": [
+    "TAA",
+    "D_SHA",
+    "AM"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "PHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "M_SHA",
+    "PHA",
+    "THAA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "RA",
+   "frames_with_hand": 8,
+   "top3": [
+    "BHA",
+    "T_SHA",
+    "RA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "RE",
+   "frames_with_hand": 8,
+   "top3": [
+    "RE",
+    "TA",
+    "PA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "TA",
+   "frames_with_hand": 8,
+   "top3": [
+    "TA",
+    "THA",
+    "DAA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "TAA",
+   "frames_with_hand": 8,
+   "top3": [
+    "TAA",
+    "YA",
+    "GA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "THA",
+   "frames_with_hand": 8,
+   "top3": [
+    "THA",
+    "TA",
+    "PA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "THAA",
+   "frames_with_hand": 8,
+   "top3": [
+    "THAA",
+    "THA",
+    "GA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "TRA",
+   "frames_with_hand": 7,
+   "top3": [
+    "TRA",
+    "KSHA",
+    "YAN"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "T_SHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "T_SHA",
+    "JHA",
+    "D_SHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "U",
+   "frames_with_hand": 8,
+   "top3": [
+    "U",
+    "AI",
+    "GHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "UU",
+   "frames_with_hand": 8,
+   "top3": [
+    "DHAA",
+    "AU",
+    "NA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "WA",
+   "frames_with_hand": 7,
+   "top3": [
+    "WA",
+    "CHHA",
+    "D_SHA"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "YA",
+   "frames_with_hand": 8,
+   "top3": [
+    "YA",
+    "AA",
+    "AH"
+   ]
+  },
+  {
+   "signer": "S2",
+   "letter": "YAN",
+   "frames_with_hand": 8,
+   "top3": [
+    "KSHA",
+    "KHA",
+    "YAN"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "BA",
+   "frames_with_hand": 8,
+   "top3": [
+    "D_SHA",
+    "BA",
+    "WA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "BHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "D_SHA",
+    "BHA",
+    "AH"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "CHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "CHA",
+    "LA",
+    "NGA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "CHHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "CHHA",
+    "D_SHA",
+    "AH"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "DA",
+   "frames_with_hand": 8,
+   "top3": [
+    "DA",
+    "PA",
+    "AH"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "DAA",
+   "frames_with_hand": 8,
+   "top3": [
+    "DAA",
+    "GA",
+    "PA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "DHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "DHA",
+    "HA",
+    "O"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "DHAA",
+   "frames_with_hand": 8,
+   "top3": [
+    "DHAA",
+    "HA",
+    "UU"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "D_SHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "D_SHA",
+    "M_SHA",
+    "GA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "GA",
+   "frames_with_hand": 8,
+   "top3": [
+    "GA",
+    "KHA",
+    "AA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "GHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "GHA",
+    "AI",
+    "HA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "GYA",
+   "frames_with_hand": 8,
+   "top3": [
+    "GYA",
+    "NA",
+    "T_SHA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "HA",
+   "frames_with_hand": 8,
+   "top3": [
+    "HA",
+    "UU",
+    "DHAA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "JA",
+   "frames_with_hand": 8,
+   "top3": [
+    "KSHA",
+    "PA",
+    "D_SHA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "JHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "CHHA",
+    "JHA",
+    "D_SHA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "KA",
+   "frames_with_hand": 8,
+   "top3": [
+    "KA",
+    "GA",
+    "KHA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "KHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "KA",
+    "KHA",
+    "M_SHA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "KSHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "GA",
+    "KSHA",
+    "KHA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "LA",
+   "frames_with_hand": 8,
+   "top3": [
+    "LA",
+    "UU",
+    "HA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "MA",
+   "frames_with_hand": 8,
+   "top3": [
+    "MA",
+    "D_SHA",
+    "CHHA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "M_SHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "NAA",
+    "M_SHA",
+    "TRA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "NA",
+   "frames_with_hand": 8,
+   "top3": [
+    "NA",
+    "THA",
+    "KA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "NAA",
+   "frames_with_hand": 8,
+   "top3": [
+    "NAA",
+    "NA",
+    "HA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "NGA",
+   "frames_with_hand": 8,
+   "top3": [
+    "NGA",
+    "LA",
+    "GYA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "PA",
+   "frames_with_hand": 8,
+   "top3": [
+    "PA",
+    "TAA",
+    "DHAA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "PHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "KSHA",
+    "PA",
+    "TRA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "RA",
+   "frames_with_hand": 8,
+   "top3": [
+    "RA",
+    "AM",
+    "THAA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "TA",
+   "frames_with_hand": 8,
+   "top3": [
+    "RE",
+    "PA",
+    "CHHA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "TAA",
+   "frames_with_hand": 8,
+   "top3": [
+    "TAA",
+    "PA",
+    "E"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "THA",
+   "frames_with_hand": 8,
+   "top3": [
+    "PA",
+    "GA",
+    "GHA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "THAA",
+   "frames_with_hand": 8,
+   "top3": [
+    "AI",
+    "TRA",
+    "O"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "TRA",
+   "frames_with_hand": 8,
+   "top3": [
+    "PA",
+    "KHA",
+    "T_SHA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "T_SHA",
+   "frames_with_hand": 8,
+   "top3": [
+    "T_SHA",
+    "CHHA",
+    "D_SHA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "WA",
+   "frames_with_hand": 8,
+   "top3": [
+    "WA",
+    "YA",
+    "CHHA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "YA",
+   "frames_with_hand": 8,
+   "top3": [
+    "YA",
+    "CHHA",
+    "D_SHA"
+   ]
+  },
+  {
+   "signer": "S3",
+   "letter": "YAN",
+   "frames_with_hand": 8,
+   "top3": [
+    "KSHA",
+    "NA",
+    "KHA"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+% Compile with XeLaTeX (on Overleaf: Menu > Compiler > XeLaTeX) or with:  tectonic report.tex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx,booktabs,amsmath,caption,float,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\newfontfamily\devfont[Path=fonts/,Script=Devanagari]{NotoSansDevanagari.ttf}
+\newcommand{\dev}[1]{{\devfont #1}}
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\linespread{1.12}
+\input{numbers.tex}
+\hypersetup{pdftitle={HastaLipi: Optical Character Recognition for the Nepali Sign Language Alphabet},
+  pdfauthor={Sabin Ranabhat, Mandira Sharma}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Large\bfseries KATHMANDU UNIVERSITY\par}
+\vspace{4pt}
+{\large School of Engineering\par}
+{\large Department of Computer Science and Engineering\par}
+{\large Dhulikhel, Kavre\par}
+\vspace{0.7cm}
+\includegraphics[width=3.6cm]{ku_logo.png}\par
+\vspace{0.9cm}
+{\large Term Project Report\par}
+\vspace{6pt}
+{\large on\par}
+\vspace{14pt}
+{\LARGE\bfseries HastaLipi (\dev{हस्तलिपि})\par}
+\vspace{10pt}
+{\Large Optical Character Recognition for the\\[3pt] Nepali Sign Language Alphabet\par}
+\vspace{1.6cm}
+{\bfseries Submitted by\par}
+\vspace{6pt}
+Sabin Ranabhat (51)\\
+Mandira Sharma (56)\par
+\vspace{1.1cm}
+{\bfseries Submitted to\par}
+\vspace{6pt}
+Dr.\ Pankaj Raj Dawadi\\
+Head of Department\\
+Department of Computer Science and Engineering\par
+\vfill
+December 2026
+\end{titlepage}
+
+\pagenumbering{roman}
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+Optical character recognition (OCR) turns pictures of written characters into text. This project applies the same steps to characters that are made with the hand: the 49 letters of the Nepali Sign Language (NSL) manual alphabet. Our system, HastaLipi, finds a hand in a camera frame or photo, marks 21 joints on it, removes the effect of position and size, and classifies the hand shape with a small neural network that we wrote in NumPy. The letters are then joined into Devanagari text, and a word list corrects misread letters.
+
+We trained on \nSamples{} hand poses from 14 signers in the open NSL23 dataset. Each signer was tested by a network that had never seen that person. The first guess was right for \nTopOne\% of letters, and the correct letter was among the first three guesses for \nTopThree\%. Starting from raw video instead of prepared poses, the first guess was right for \nVideoOne\% of \nVideoClips{} clips. In \nWordTests{} words assembled from single letters, \nRawExact\% were read without any mistake, and a list of \nLexicon{} words recovered all of them. The whole system runs in a web browser without sending pictures to a server. It reads letters that are held still; it does not read fluent fingerspelling.
+
+\textbf{Keywords:} optical character recognition, Nepali Sign Language, fingerspelling, Devanagari, hand landmarks, neural network
+
+\newpage
+{\setlength{\parskip}{0pt}\linespread{1}\selectfont\tableofcontents}
+\newpage
+\pagenumbering{arabic}
+
+\section{Introduction}
+\subsection{Background}
+Signers use fingerspelling to write a word in the air, one letter at a time, usually for names and places that have no sign of their own. The NSL manual alphabet has one hand shape for each of 36 consonants and 13 vowels of Devanagari. A reader who does not know the alphabet cannot follow it.
+
+A fingerspelled word is a row of characters, like a printed word. The characters have different sizes and positions, similar shapes are confused, and knowing the language helps to repair mistakes. These are the problems OCR deals with, so we treat a held hand shape as a character image and build an OCR pipeline for it.
+
+\subsection{Problem statement}
+Given a camera image or a photo of one hand holding a letter of the NSL alphabet, output the Devanagari letter. Given several such letters in order, output the word.
+
+\subsection{Objectives}
+\begin{enumerate}[nosep]
+  \item Build a complete pipeline from image to Devanagari text for all 49 letters.
+  \item Measure it on people who are not in the training data.
+  \item Test whether a word list can correct misread letters, as it does in OCR.
+  \item Provide a website on which anyone can try it.
+\end{enumerate}
+
+\subsection{Scope}
+The system reads one hand holding one letter still. It does not read fluent fingerspelling, word signs or sentences in NSL.
+
+\section{Related work}
+\textbf{OCR.} Tesseract \cite{smith2007} is a well-known open OCR engine. It finds lines and words, recognises characters, and uses linguistic knowledge to choose between possible readings. Our pipeline has the same order: find, recognise, correct.
+
+\textbf{NSL datasets and recognition.} Sunuwar et al.\ \cite{sunuwar2024} published NSL23, the dataset we use. Poudel et al.\ \cite{poudel2025} built a different dataset with 36 classes and 1,500 images per class, and reported 90.45\% accuracy with MobileNetV2 and 88.78\% with ResNet50. Vignesh et al.\ \cite{vignesh2025} reported 98.6\% on NSL23 with YOLOv8. These figures cannot be compared directly with ours, because the data, classes and test splits differ. The abstracts of the last two papers do not say whether the test signers were absent from training. That is the condition we test.
+
+\textbf{Hand landmarks.} MediaPipe Hands \cite{zhang2020} finds a hand in an ordinary colour image and returns 21 landmarks in real time. With landmarks the classifier does not have to learn about skin colour, background or light, which matters when there are few training examples.
+
+\section{Dataset}
+\subsection{Source}
+We use \textbf{NSL23}, \emph{Nepali Sign Language: Consonant and Vowel}, by Jhuma Sunuwar, Samarjeet Borah and Aditi Kharga.
+
+\begin{itemize}[nosep]
+  \item Dataset link: \url{https://doi.org/10.5281/zenodo.10478554}
+  \item Hand poses extracted from it: \url{https://huggingface.co/datasets/ampixa/nsl-fingerspelling-poses}
+  \item Licence of both: Creative Commons Attribution 4.0 (CC BY 4.0)
+\end{itemize}
+
+NSL23 contains 630 videos with 1,205 gestures by 14 volunteers, of whom 5 were experienced users of NSL and 9 were beginners. All of them sign with the right hand.
+
+\subsection{What we train on}
+The second link holds body and hand poses that were extracted from every NSL23 video with the RTMPose family of pose estimators. From those, one pose was kept for each signer and letter: the moment at which the letter is held. Each pose has the $x$ and $y$ position of 21 hand joints. Two files, \texttt{nsl23\_bank\_v0.npz} and \texttt{fluent\_bank\_v0.npz}, contain 342 such poses.
+
+\subsection{Cleaning}
+\begin{itemize}[nosep]
+  \item Signer S12's label \texttt{ANGA} was merged with \texttt{NGA} (\dev{ङ}). It is the same letter, spelled differently.
+  \item Five poses labelled \texttt{THH} or \texttt{THHA} were removed, because the file names do not make clear which letter they show.
+\end{itemize}
+This leaves \textbf{\nSamples{} poses, 49 letters and 14 signers}. The median is 7 poses per letter. Two letters, \dev{ऋ} and \dev{फ}, have only 2 each. Figure~\ref{fig:hands} shows the typical shape of every letter.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{hands.png}
+  \caption{The 49 letters. Each drawing is the median of all normalised poses of that letter in the dataset.}
+  \label{fig:hands}
+\end{figure}
+
+\section{Method}
+Figure~\ref{fig:pipeline} shows the five steps as they appear on the website.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{pipeline.png}
+  \caption{The pipeline on a real photo: capture, find, normalise, classify, correct. The word \dev{नेपाल} was read as \dev{नेतझल}, and the word list corrected it.}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{Finding the hand}
+MediaPipe returns 21 points $p_0,\dots,p_{20}$ for the hand, where $p_0$ is the wrist and $p_9$ is the knuckle of the middle finger. This step replaces the character segmentation of ordinary OCR.
+
+\subsection{Normalisation}
+A hand must give the same numbers wherever it is in the picture and however far it is from the camera. Each point is moved and scaled:
+\begin{equation}
+  q_i = \frac{p_i - p_0}{\lVert p_9 - p_0 \rVert}, \qquad i = 0,\dots,20 .
+\end{equation}
+The result is a vector of 42 numbers. A left hand is mirrored first, because all training hands are right hands. Rotation is not removed, because the direction in which the hand points helps to tell some letters apart.
+
+\subsection{Classification}
+The classifier is a multi-layer perceptron with two hidden layers of 128 ReLU units and a softmax output over 49 letters. With the standardised input $x$,
+\begin{equation}
+  h_1 = \max(0, W_1 x + b_1), \quad h_2 = \max(0, W_2 h_1 + b_2), \quad \hat{y} = \mathrm{softmax}(W_3 h_2 + b_3).
+\end{equation}
+We implemented the forward pass, back-propagation and the AdamW optimiser \cite{loshchilov2019} in NumPy. A unit test compares the gradients with finite differences. Table~\ref{tab:settings} lists the settings. Two of them fight overfitting on this small dataset: random noise is added to the input in every training step, and the target is softened by label smoothing.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Training settings.}\label{tab:settings}
+  \begin{tabular}{ll@{\hspace{2.5em}}ll}
+    \toprule
+    Epochs & 400 & Weight decay & 0.01 \\
+    Batch size & 64 & Input noise (standard deviation) & 0.15 \\
+    Learning rate & 0.002, cosine decay & Label smoothing & 0.05 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{From letters to a word}\label{sec:word}
+The letters are first written by the rules of Devanagari: a vowel that follows a consonant becomes a vowel sign, so \dev{ग ओ र ख आ} is written \dev{गोरखा}. The alphabet has no sign for the halant, so \dev{भक्तपुर} is spelled, and first read, as \dev{भकतपुर}.
+
+The reading is then compared with each word in a list of \nLexicon{} words (Nepali districts, cities and common names). We use an edit distance in which replacing a letter is cheap if the network also considered the other letter likely. For a list word with letters $w_1 \dots w_m$ and network outputs $\hat{y}_1 \dots \hat{y}_n$,
+\begin{equation}
+  D_{r,c} = \min \{\, D_{r-1,c-1} - \log \hat{y}_r(w_c),\;\; D_{r-1,c} + g,\;\; D_{r,c-1} + g \,\},
+\end{equation}
+where $g = 4$ is the cost of an extra or a missing letter. The word with the smallest $D_{n,m}$ is suggested.
+
+\section{Implementation}
+The training and evaluation code is written in Python. The trained weights are exported as JSON, and the same network is evaluated in JavaScript in the browser; an automatic test checks that both give the same probabilities. The website is made of static files. Once it is loaded it needs no internet connection, and no picture leaves the computer. Figure~\ref{fig:app} shows it. There are three ways to give it a hand:
+
+\begin{itemize}[nosep]
+  \item \textbf{Camera.} A letter is added when it has been the best guess, with a probability of at least 0.45, for 0.8 seconds.
+  \item \textbf{Photo.} One or more photos, read in order as one word.
+  \item \textbf{Sample word.} Real photos of signer S2, read by a network that was trained without S2. This mode works without a camera and shows realistic mistakes.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.86\linewidth]{reader.png}
+  \caption{The website after reading a sample word. Each letter becomes a prayer flag; the text as read and the corrected word are shown below.}
+  \label{fig:app}
+\end{figure}
+
+\section{Results}
+\subsection{How we tested}
+We used \textbf{leave-one-signer-out} testing. The network is trained on 13 signers and tested on the 14th, and this is repeated until every signer has been the test person once. The score therefore answers the practical question: how well does it work for a new person? The neural network was trained with three random seeds, and the scores are averages.
+
+\emph{Top-1} is the share of letters for which the first guess is right. \emph{Top-3} is the share for which the right letter is among the first three guesses.
+
+\subsection{Letters}
+\begin{table}[H]
+  \centering\small
+  \caption{Accuracy on unseen signers (\%), \nSamples{} poses. The first row is the model we use.}\label{tab:models}
+  \begin{tabular}{lrr}
+    \toprule
+    Model & Top-1 & Top-3 \\
+    \midrule
+    \ModelRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The network reaches \textbf{\nTopOne\% top-1} and \textbf{\nTopThree\% top-3}. The 95\% interval for top-1, found by resampling whole signers, is \nLow\% to \nHigh\%, and the three seeds range from \nSeedLow\% to \nSeedHigh\%. Guessing at random would give 2\%.
+
+The support vector machine \cite{cortes1995} and even logistic regression come within about one point of the neural network. This difference is smaller than the uncertainty, so \textbf{we cannot claim that the neural network is better}. The result suggests that the landmarks do most of the work and that the amount of data limits the score more than the choice of classifier.
+
+We also expected an ordinary random split to give a higher score, because the same person would then be in both training and test data. It did not: five-fold random splitting gave \nRandomOne\% top-1. One likely reason is that it trains on only 80\% of the data, which hurts when some letters have two to five examples.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.72\linewidth]{signers.png}
+  \caption{Top-1 accuracy for each signer when that signer was left out of training. The number of test poses is in brackets; signers with fewer than 10 poses say little on their own.}
+  \label{fig:signers}
+\end{figure}
+
+\subsection{Which letters are confused}
+\begin{table}[H]
+  \centering\small
+  \caption{The most frequent mistakes, averaged over three seeds.}\label{tab:confusions}
+  \begin{tabular}{lll}
+    \toprule
+    Signed & Read as & How often \\
+    \midrule
+    \ConfusionRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Most of these pairs look alike in Figure~\ref{fig:hands}. For example, \dev{घ} and \dev{ह} are both flat hands that point sideways. From the front, 2D landmarks carry little information about depth or about which finger lies in front.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.78\linewidth]{confusion.png}
+  \caption{Confusion matrix on unseen signers. A perfect reader would have a dark diagonal and nothing else.}
+  \label{fig:confusion}
+\end{figure}
+
+\subsection{From raw video}
+The scores above start from prepared poses. To test the complete system, we took the cropped single-letter NSL23 clips of signers S1, S2 and S3, gave 8 frames from the middle of each clip to the browser code, and averaged the probabilities. Each signer was again read by a network trained without that person. MediaPipe found a hand in every clip.
+
+\begin{table}[H]
+  \centering\small
+  \caption{End-to-end accuracy from video (\%).}\label{tab:video}
+  \begin{tabular}{lrrr}
+    \toprule
+    Signer & Clips & Top-1 & Top-3 \\
+    \midrule
+    \VideoRows
+    \midrule
+    All & \nVideoClips & \nVideoOne & \nVideoThree \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Words}
+NSL23 has no spelled words, so we assembled them: for each word in the list, we took the letters of one unseen signer and read them in order. Three signers (S1, S2, S3) have enough letters for this, which gives \nWordTests{} test words.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Words read completely correctly.}\label{tab:words}
+  \begin{tabular}{lr}
+    \toprule
+    Condition & Correct (\%) \\
+    \midrule
+    Letters only, no word list & \nRawExact \\
+    With the word list & \nFixedExact \\
+    With the word list, one random letter missing & \nMissedExact \\
+    With the word list, one random letter added & \nExtraExact \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Without the list, \nRawCer\% of the letters are wrong, so few whole words are right. The list repairs all of them, because the right letter is nearly always among the first guesses and only \nLexicon{} words are possible. \textbf{This is an easy test}: every test word is in the list, and the letters come from separate recordings. A longer list, or a word that is not in it, would give worse results. For this reason the website always shows the uncorrected text next to the suggestion.
+
+\section{Discussion and limitations}
+\begin{itemize}
+  \item \textbf{Held letters only.} In fluent fingerspelling, neighbouring letters blend into each other and no letter is held. Our system does not handle this.
+  \item \textbf{Little data.} Seven poses per letter is very few. The scores of single letters, especially those with two to five poses, are rough.
+  \item \textbf{Beginner signers.} Nine of the 14 volunteers were learning the alphabet, so some hand shapes may differ from those of fluent Deaf signers. No Deaf signer has reviewed our output.
+  \item \textbf{Webcam accuracy is not measured.} The video test uses dataset clips with a plain background. The camera mode works, but we have not measured its accuracy with new people.
+  \item \textbf{Settings were not chosen independently.} They come from an earlier version of this recogniser that was developed on the same dataset, so the scores may be slightly optimistic.
+\end{itemize}
+
+\section{Conclusion and future work}
+The steps of OCR carry over to hand shapes. With 21 landmarks, a simple normalisation and a small network, HastaLipi reads \nTopOne\% of NSL letters correctly from people it has never seen, and \nVideoOne\% when it starts from raw video. A word list makes these readings useful, as long as the word is in the list. Simple classifiers perform as well as the neural network, so more data will probably help more than a larger model.
+
+Future work:
+\begin{enumerate}[nosep]
+  \item Record more signers, above all fluent Deaf signers, for the rare and confused letters.
+  \item Measure the camera mode with new users.
+  \item Use 3D landmarks to separate letters that look alike from the front.
+  \item Record real spelled words and train a sequence model for fluent fingerspelling.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{sunuwar2024} J.~Sunuwar, S.~Borah and A.~Kharga, ``NSL23 dataset for alphabets of Nepali sign language,'' \emph{Data in Brief}, vol.~53, 110080, 2024. \url{https://doi.org/10.1016/j.dib.2024.110080}. Dataset: \url{https://doi.org/10.5281/zenodo.10478554}.
+\bibitem{poudel2025} B.~Poudel, S.~Ghimire, S.~Bhattarai, S.~Bhandari and S.~S.~Dahal, ``Nepali Sign Language Characters Recognition: Dataset Development and Deep Learning Approaches,'' arXiv:2510.11243, 2025.
+\bibitem{vignesh2025} M.~Vignesh, K.~Jaidev, T.~Taruneshwaran, P.~Seetharaman and V.~Sowmya, ``Deep Learning Approach for Nepal Sign Detection,'' \emph{Lecture Notes in Networks and Systems}, Springer, 2025. \url{https://doi.org/10.1007/978-981-96-5726-1_1}.
+\bibitem{zhang2020} F.~Zhang et al., ``MediaPipe Hands: On-device Real-time Hand Tracking,'' arXiv:2006.10214, 2020.
+\bibitem{smith2007} R.~Smith, ``An Overview of the Tesseract OCR Engine,'' in \emph{Proc.\ ICDAR}, vol.~2, pp.~629--633, 2007.
+\bibitem{loshchilov2019} I.~Loshchilov and F.~Hutter, ``Decoupled Weight Decay Regularization,'' arXiv:1711.05101, 2017.
+\bibitem{cortes1995} C.~Cortes and V.~Vapnik, ``Support-vector networks,'' \emph{Machine Learning}, vol.~20, pp.~273--297, 1995.
+\end{thebibliography}
+
+\newpage
+\appendix
+\section{Running the project}
+The website needs only Python 3 and a browser:
+\begin{verbatim}
+cd 3_Source_Code
+python serve.py
+\end{verbatim}
+To repeat the training and the evaluation:
+\begin{verbatim}
+pip install -r requirements.txt
+python -m unittest discover tests
+python scripts/train.py
+python scripts/evaluate.py
+\end{verbatim}
+The file \texttt{3\_Source\_Code/README.md} describes every script.
+\end{document}
